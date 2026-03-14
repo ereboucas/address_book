@@ -1,6 +1,8 @@
 Address book
 ============
 
+![Screenshot](screenshot.png)
+
 - create sortable table with First Name, Last Name, Country, City, Address, Email 
 - create add/edit/delete for that table
 - don't use any PHP framework
