@@ -1,16 +1,29 @@
 Address book
 ============
 
-- create sortable table with First Name, Last Name, Country, City, Address, Email 
-- create add/edit/delete for that table
-- don't use any PHP framework
-- you can use Java Script or jQuery
-- think of security aspects of this page
-- report back the time that it took you to complete the task
+![Screenshot](screenshot.png)
 
-This application took about 4.5 hours from scratch:
+A simple address book CRUD application built with vanilla PHP and jQuery, backed by PostgreSQL.
 
-- App skeleton: 30 min
-- PHP lib: 1 h
-- JS + PHP dev: 2h
-- HTML + CSS: 1h
+## Prerequisites
+
+- PHP 8.x with the `pgsql` extension (`sudo apt install php php-pgsql`)
+- PostgreSQL (`sudo apt install postgresql`)
+
+## Setup
+
+1. Create the database and table:
+
+```bash
+PGPASSWORD=postgres psql -U postgres -h 127.0.0.1 -f schema.sql
+```
+
+2. Update `lib/conn.php` with your database credentials if they differ from the defaults.
+
+## Running
+
+```bash
+php -S localhost:8000
+```
+
+Then open http://localhost:8000 in your browser.

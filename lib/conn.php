@@ -1,8 +1,9 @@
 <?php
 
   $SERVER = "127.0.0.1";
-  $USER = "root";
-  $PASS = "";
+  $PORT = "5432";
+  $USER = "postgres";
+  $PASS = "postgres";
   $DATABASE = "avaaz_people";
-  
+
 ?>
