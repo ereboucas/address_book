@@ -34,7 +34,8 @@
 
   function people_find($id) {  
     global $PEOPLE_FIELDS;
-    $sql = "select id, ".implode(", ", $PEOPLE_FIELDS)." from people where id = ".mysql_escape_string($id);
+    $escaped_id = db_arr_escape(array('id' => $id));
+    $sql = "select id, ".implode(", ", $PEOPLE_FIELDS)." from people where id = ".$escaped_id['id'];
     return db_query($sql);
   }
 

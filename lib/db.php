@@ -1,52 +1,60 @@
 <?php
 
   include_once("conn.php");
-  
-  function db_query($sql) {
-  
+
+  function db_connect() {
+
     global $SERVER;
+    global $PORT;
     global $USER;
-    global $PASS;    
+    global $PASS;
     global $DATABASE;
 
+    $conn_string = "host=$SERVER port=$PORT dbname=$DATABASE user=$USER";
+    if ($PASS) {
+      $conn_string .= " password=$PASS";
+    }
+
+    return pg_connect($conn_string);
+  }
+
+  function db_query($sql) {
+
     $rows = array();
-        
-    $link = mysql_connect($SERVER, $USER, $PASS);
+
+    $link = db_connect();
     if ($link) {
-      mysql_select_db($DATABASE, $link);  
-      $result = mysql_query($sql, $link);
-      if (is_bool($result)) {
-        $rows[] = array($result);
+      $result = pg_query($link, $sql);
+      if ($result === false) {
+        $rows[] = array(false);
+      } elseif (pg_num_fields($result) == 0) {
+        $rows[] = array(true);
       } else {
-        while ($row = mysql_fetch_assoc($result)) {
+        while ($row = pg_fetch_assoc($result)) {
           $rows[] = $row;
         }
-        mysql_free_result($result);        
+        pg_free_result($result);
       }
+      pg_close($link);
     }
-    mysql_close($link);
-    
+
     return $rows;
   }
-  
-  function db_arr_escape($arr) {
 
-    global $SERVER;
-    global $USER;
-    global $PASS;    
+  function db_arr_escape($arr) {
 
     $arr_escaped = array();
 
-    $link = mysql_connect($SERVER, $USER, $PASS);
-    
+    $link = db_connect();
+
     foreach ($arr as $field => $value) {
-      $arr_escaped[$field] = mysql_real_escape_string($value, $link);
+      $arr_escaped[$field] = pg_escape_string($link, $value);
     }
-    
-    mysql_close($link);
-    
+
+    pg_close($link);
+
     return $arr_escaped;
-    
+
   }
-  
+
 ?>
